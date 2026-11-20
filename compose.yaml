@@ -1,0 +1,26 @@
+services:
+  github-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        RUST_TOOLCHAIN: ${RUST_TOOLCHAIN:-1.100.0-beta}
+    image: github-runner:local
+    container_name: github-runner
+    restart: unless-stopped
+    init: true
+    working_dir: /home/runner
+    environment:
+      RUNNER_URL: ${RUNNER_URL:-}
+      RUNNER_TOKEN: ${RUNNER_TOKEN:-}
+      RUNNER_NAME: ${RUNNER_NAME:-docker-runner-01}
+      CARGO_CACHE_MAX_BYTES: "5368709120"
+      CARGO_CACHE_CHECK_SECONDS: "3600"
+    volumes:
+      - ./data/runner-identity:/runner-state
+      - cargo-registry:/opt/cargo/registry
+      - cargo-git:/opt/cargo/git
+
+volumes:
+  cargo-registry:
+  cargo-git:

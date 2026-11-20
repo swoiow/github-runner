@@ -1,0 +1,9 @@
+.git
+.env
+.env.*
+data/
+*.zip
+*.tar
+*.tgz
+__pycache__/
+*.pyc
