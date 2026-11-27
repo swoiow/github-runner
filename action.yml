@@ -1,0 +1,28 @@
+name: Select GitHub runner
+description: Prefer an idle self-hosted runner for trusted jobs, otherwise use GitHub-hosted.
+inputs:
+  token:
+    description: Fine-grained PAT or GitHub App token with repository Administration read access.
+    required: false
+  allow-self-hosted:
+    description: Explicit opt-in for trusted jobs; pull request events are excluded.
+    required: false
+    default: "false"
+  labels:
+    description: Comma-separated required self-hosted labels.
+    required: false
+    default: "self-hosted,Linux,X64,docker-local"
+  fallback:
+    description: GitHub-hosted runner label compatible with the workload.
+    required: false
+    default: ubuntu-latest
+outputs:
+  runs-on:
+    description: JSON string or array for fromJSON in a downstream job.
+  selected:
+    description: self-hosted or github-hosted.
+  reason:
+    description: Machine-readable decision reason.
+runs:
+  using: node24
+  main: action/select-runner.cjs
